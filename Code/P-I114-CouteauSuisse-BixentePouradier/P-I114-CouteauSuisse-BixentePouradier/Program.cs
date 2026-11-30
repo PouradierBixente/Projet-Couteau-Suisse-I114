@@ -10,6 +10,19 @@ using System;
 ///Le dictionnaire du texte au morse a été mis dans le code principale pour permettre de vérifier que l'entrée de l'utilisateur est valide.
 ///Rajouter un compteur dans la partie du morse à alphabet
 ///Je ne retourne plus le code finale car c'est plus simple
+///Il n'y a plus de variable intermèdiaire pour l'hexa car elle ne servait à rien.
+///Le dictionnaire a été mis dans le main et un dictionnaire dans l'autre sens pour faciliter la vérification des entrer utilisateur.
+///Ajouter une variable code traduit en double pour retourner les autres base que le binaire.
+///Rajouter un console write line pour afficher le résultat
+///La boucle for de la partie de binaire vers décimal a été modifié avec un moins 1 a la longueur du code car le string commence a 1 et pas a 0
+///La partie décimal vers hexa a eu les changements suivant :
+/// - ajout d'une boucle while pour éviter que le chiffre soit suppérieur a 15.
+/// - mettre un if pour changer la gestion si le code restant faut 0 ou autre
+/// - cherhcer dans le dictionnaire avec le code intermediaire nommé code restant dans ce cas avant d'ajouter dans le code finale
+/// - commancer par determiner par la valeur de code restant avec un modulo
+/// - si le code restant vaut 0 lui donner la valeur de code initial par 16
+/// - puis changer la valeur de code initial en enlevant code restant * 16
+/// - si il ne faut pas zéro alors enlever a code iniitial code restant / 16
 
 Dictionary<char, string> texte = new Dictionary<char, string>()
     {
@@ -282,9 +295,9 @@ do
                     Reset = false;
                     Console.Write("Nombre décimal : ");
                     UserInput = Console.ReadLine();
-                    if (!(int.TryParse(UserInput, out UserChoiceNumber)))
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
                     {
-                        Console.WriteLine("Seul les chiffres sont autorisé.");
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
                         Reset = true;
                     }
                 } while (Reset);
@@ -298,21 +311,24 @@ do
                     Reset = false;
                     Console.Write("Nombre binaire : ");
                     UserInput = Console.ReadLine();
-                    if (!(int.TryParse(UserInput, out UserChoiceNumber)))
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
                     {
-                        Console.WriteLine("Seul les chiffres sont autorisé.");
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
                         Reset = true;
                     }
                     else
                     {
-                        if (UserChoiceNumber == 1 || UserChoiceNumber == 0 )
+                        for (int i = 0; i <= UserInput.Length - 1; i++)
                         {
-                            Reset = false;
-                        }
-                        else
-                        {
-                            Console.WriteLine("Seul les chiffres 1 et 0 sont autorisé.");
-                            Reset = true;
+                            if (int.Parse(UserInput[i].ToString()) == 1 || int.Parse(UserInput[i].ToString()) == 0)
+                            {
+                                Reset = false;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Seul les chiffres 1 et 0 sont autorisé.");
+                                Reset = true;
+                            }
                         }
                     }
                 } while (Reset);
@@ -326,9 +342,9 @@ do
                     Reset = false;
                     Console.Write("Nombre décimal : ");
                     UserInput = Console.ReadLine();
-                    if (!(int.TryParse(UserInput, out UserChoiceNumber)))
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
                     {
-                        Console.WriteLine("Seul les chiffres sont autorisé.");
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
                         Reset = true;
                     }
                 } while (Reset);
@@ -342,21 +358,24 @@ do
                     Reset = false;
                     Console.Write("Nombre octal : ");
                     UserInput = Console.ReadLine();
-                    if (!(int.TryParse(UserInput, out UserChoiceNumber)))
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
                     {
-                        Console.WriteLine("Seul les chiffres sont autorisé.");
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
                         Reset = true;
                     }
                     else
                     {
-                        if (UserChoiceNumber2 == 1 || UserChoiceNumber2 == 2 || UserChoiceNumber2 == 3 || UserChoiceNumber2 == 4 || UserChoiceNumber2 == 5 || UserChoiceNumber2 == 6 || UserChoiceNumber2 == 7 || UserChoiceNumber2 == 0)
+                        for (int i = 0; i <= UserInput.Length - 1; i++)
                         {
-                            Reset = false;
-                        }
-                        else
-                        {
-                            Console.WriteLine("Seul les chiffres entre 0 et 7 sont autorisé.");
-                            Reset = true;
+                            if (int.Parse(UserInput[i].ToString()) == 1 || int.Parse(UserInput[i].ToString()) == 2 || int.Parse(UserInput[i].ToString()) == 3 || int.Parse(UserInput[i].ToString()) == 4 || int.Parse(UserInput[i].ToString()) == 5 || int.Parse(UserInput[i].ToString()) == 6 || int.Parse(UserInput[i].ToString()) == 7 || int.Parse(UserInput[i].ToString()) == 0)
+                            {
+                                Reset = false;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Seul les chiffres entre 0 et 7 sont autorisé.");
+                                Reset = true;
+                            }
                         }
                     }
                 } while (Reset);
@@ -369,26 +388,29 @@ do
                 {
                     Reset = false;
                     Console.Write("Nombre binaire : ");
-                UserInput = Console.ReadLine();
-                if (!(int.TryParse(UserInput, out UserChoiceNumber)))
-                {
-                    Console.WriteLine("Seul les chiffres sont autorisé.");
-                    Reset = true;
-                }
-                else
-                {
-                    if (UserChoiceNumber == 1 || UserChoiceNumber == 0)
+                    UserInput = Console.ReadLine();
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
                     {
-                        Reset = false;
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
+                        Reset = true;
                     }
                     else
                     {
-                        Console.WriteLine("Seul les chiffres 1 et 0 sont autorisé.");
-                        Reset = true;
+                        for (int i = 0; i <= UserInput.Length - 1; i++)
+                        {
+                            if (int.Parse(UserInput[i].ToString()) == 1 || int.Parse(UserInput[i].ToString()) == 0)
+                            {
+                                Reset = false;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Seul les chiffres 1 et 0 sont autorisé.");
+                                Reset = true;
+                            }
+                        }
                     }
-                }
-            } while (Reset) ;
-            Console.Write("Résultat : ");
+                } while (Reset);
+                Console.Write("Résultat : ");
                 Convertiondebase("Binaire", "Octal", UserInput);
             }
             if (UserChoiceNumber2 == 6)
@@ -398,21 +420,24 @@ do
                     Reset = false;
                     Console.Write("Nombre octal : ");
                     UserInput = Console.ReadLine();
-                    if (!(int.TryParse(UserInput, out UserChoiceNumber)))
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
                     {
-                        Console.WriteLine("Seul les chiffres sont autorisé.");
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
                         Reset = true;
                     }
                     else
                     {
-                        if (UserChoiceNumber2 == 1 || UserChoiceNumber2 == 2 || UserChoiceNumber2 == 3 || UserChoiceNumber2 == 4 || UserChoiceNumber2 == 5 || UserChoiceNumber2 == 6 || UserChoiceNumber2 == 7 || UserChoiceNumber2 == 0)
+                        for (int i = 0; i <= UserInput.Length - 1; i++)
                         {
-                            Reset = false;
-                        }
-                        else
-                        {
-                            Console.WriteLine("Seul les chiffres entre 0 et 7 sont autorisé.");
-                            Reset = true;
+                            if (int.Parse(UserInput[i].ToString()) == 1 || int.Parse(UserInput[i].ToString()) == 2 || int.Parse(UserInput[i].ToString()) == 3 || int.Parse(UserInput[i].ToString()) == 4 || int.Parse(UserInput[i].ToString()) == 5 || int.Parse(UserInput[i].ToString()) == 6 || int.Parse(UserInput[i].ToString()) == 7 || int.Parse(UserInput[i].ToString()) == 0)
+                            {
+                                Reset = false;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Seul les chiffres entre 0 et 7 sont autorisé.");
+                                Reset = true;
+                            }
                         }
                     }
                 } while (Reset);
@@ -426,9 +451,9 @@ do
                     Reset = false;
                     Console.Write("Nombre décimal : ");
                     UserInput = Console.ReadLine();
-                    if (!(int.TryParse(UserInput, out UserChoiceNumber)))
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
                     {
-                        Console.WriteLine("Seul les chiffres sont autorisé.");
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
                         Reset = true;
                     }
                 } while (Reset);
@@ -631,7 +656,7 @@ void Convertiondebase(string initial, string finale, string codeInitial)
                     }
                     else
                     {
-                        codeInitial = (int.Parse(codeInitial.ToString()) - coderestant).ToString();
+                        codeInitial = ((int.Parse(codeInitial.ToString()) - coderestant) / 16).ToString();
                     }
                 } while (coderestant > 15);
                 if (hexadec.TryGetValue(coderestant, out valuechar))

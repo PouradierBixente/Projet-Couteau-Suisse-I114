@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("P-I114-CouteauSuisse-BixentePouradier")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ec52d0994f76c07124fdce8e3e29471fb61fc56")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f2a51afbbf98663969f93a5541c7b6e7f92305a")]
 [assembly: System.Reflection.AssemblyProductAttribute("P-I114-CouteauSuisse-BixentePouradier")]
 [assembly: System.Reflection.AssemblyTitleAttribute("P-I114-CouteauSuisse-BixentePouradier")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
