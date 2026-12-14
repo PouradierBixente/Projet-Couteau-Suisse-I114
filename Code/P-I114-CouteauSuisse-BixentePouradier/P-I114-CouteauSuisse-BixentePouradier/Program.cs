@@ -4,8 +4,14 @@ using System;
 ///ETML
 ///Auteur   : Bixente Pouradier
 ///Date     : 13.11.2026
+///Morse
 ///1. Le code morse est un encodage.
 ///2. Pour l'adapté au support de transmision de la donné.
+///
+///Convertion
+///1. C'est le nombre de chiffres qu'on utilise pour compter. En décimal (base 10), on a 10 chiffres (0 à 9). En binaire (base 2), on en a 2 (0 et 1).
+///2. Le binaire sert aux ordinateurs (car ils fonctionnent avec du courant allumé ou éteint) et le décimal pour les humains.
+/// 
 ///Pseudo code  : différence code avec pseudo code : 
 ///Le dictionnaire du texte au morse a été mis dans le code principale pour permettre de vérifier que l'entrée de l'utilisateur est valide.
 ///Rajouter un compteur dans la partie du morse à alphabet
@@ -252,14 +258,18 @@ do
 
         case 3:
             Console.WriteLine("\n=== Conversion de bases ===" +
-                "\n1. Decimal -> Binaire" +
-                "\n2. Binaire -> Decimal" +
-                "\n3. Decimal -> Octal" +
-                "\n4. Octal -> Decimal" +
-                "\n5. Binaire -> Octal" +
-                "\n6. Octal -> Binaire" +
-                "\n7. Decimal -> Hexadecimal" +
-                "\n8. Hexadecimal -> Decimal");
+                "\n1.  Decimal -> Binaire" +
+                "\n2.  Binaire -> Decimal" +
+                "\n3.  Decimal -> Octal" +
+                "\n4.  Octal -> Decimal" +
+                "\n5.  Binaire -> Octal" +
+                "\n6.  Octal -> Binaire" +
+                "\n7.  Decimal -> Hexadecimal" +
+                "\n8.  Hexadecimal -> Decimal" +
+                "\n9.  Binaire -> Hexadecimal" +
+                "\n10. Octal -> Hexadecimal" +
+                "\n11. Hexadecimal -> Binaire" +
+                "\n12. Hexadecimal -> Octal");
             do
             {
                 UserChoice = "";
@@ -277,13 +287,13 @@ do
                 }
                 else
                 {
-                    if (UserChoiceNumber2 == 1 || UserChoiceNumber2 == 2 || UserChoiceNumber2 == 3 || UserChoiceNumber2 == 4 || UserChoiceNumber2 == 5 || UserChoiceNumber2 == 6 || UserChoiceNumber2 == 7 || UserChoiceNumber2 == 8)
+                    if (UserChoiceNumber2 == 1 || UserChoiceNumber2 == 2 || UserChoiceNumber2 == 3 || UserChoiceNumber2 == 4 || UserChoiceNumber2 == 5 || UserChoiceNumber2 == 6 || UserChoiceNumber2 == 7 || UserChoiceNumber2 == 8 || UserChoiceNumber2 == 9 || UserChoiceNumber2 == 10 || UserChoiceNumber2 == 11 || UserChoiceNumber2 == 12)
                     {
                         Reset = false;
                     }
                     else
                     {
-                        Console.WriteLine("Seul les chiffres entre 1 et 8 sont autorisé.");
+                        Console.WriteLine("Seul les chiffres entre 1 et 12 sont autorisé.");
                         Reset = true;
                     }
                 }
@@ -483,6 +493,114 @@ do
                 Console.Write("Résultat : ");
                 Convertiondebase("Hexadecimal", "Decimal", UserInput);
             }
+            if (UserChoiceNumber2 == 9)
+            {
+                do
+                {
+                    Reset = false;
+                    Console.Write("Nombre binaire : ");
+                    UserInput = Console.ReadLine();
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
+                    {
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
+                        Reset = true;
+                    }
+                    else
+                    {
+                        for (int i = 0; i <= UserInput.Length - 1; i++)
+                        {
+                            if (int.Parse(UserInput[i].ToString()) == 1 || int.Parse(UserInput[i].ToString()) == 0)
+                            {
+                                Reset = false;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Seul les chiffres 1 et 0 sont autorisé.");
+                                Reset = true;
+                            }
+                        }
+                    }
+                } while (Reset);
+                Console.Write("Résultat : ");
+                Convertiondebase("Binaire", "Hexadecimal", UserInput);
+            }
+            if (UserChoiceNumber2 == 10)
+            {
+                do
+                {
+                    Reset = false;
+                    Console.Write("Nombre octal : ");
+                    UserInput = Console.ReadLine();
+                    if (!(int.TryParse(UserInput, out UserChoiceNumber)) || UserChoiceNumber < 0)
+                    {
+                        Console.WriteLine("Seul les chiffres positive sont autorisé.");
+                        Reset = true;
+                    }
+                    else
+                    {
+                        for (int i = 0; i <= UserInput.Length - 1; i++)
+                        {
+                            if (int.Parse(UserInput[i].ToString()) == 1 || int.Parse(UserInput[i].ToString()) == 2 || int.Parse(UserInput[i].ToString()) == 3 || int.Parse(UserInput[i].ToString()) == 4 || int.Parse(UserInput[i].ToString()) == 5 || int.Parse(UserInput[i].ToString()) == 6 || int.Parse(UserInput[i].ToString()) == 7 || int.Parse(UserInput[i].ToString()) == 0)
+                            {
+                                Reset = false;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Seul les chiffres entre 0 et 7 sont autorisé.");
+                                Reset = true;
+                            }
+                        }
+                    }
+                } while (Reset);
+                Console.Write("Résultat : ");
+                Convertiondebase("Octal", "Hexadecimal", UserInput);
+            }
+            if (UserChoiceNumber2 == 11)
+            {
+                do
+                {
+                    Reset = false;
+                    Console.Write("Nombre hexadecimal : ");
+                    UserInput = Console.ReadLine();
+                    for (int i = 0; i <= UserInput.Length - 1; i++)
+                    {
+                        if (hexa.TryGetValue(UserInput[i], out valueint))
+                        {
+                            Reset = false;
+                        }
+                        else
+                        {
+                            Console.WriteLine("Seul les chiffres entre 0 et 9 et les lettres entre a et f sont autorisé.");
+                            Reset = true;
+                        }
+                    }
+                } while (Reset);
+                Console.Write("Résultat : ");
+                Convertiondebase("Hexadecimal", "Binaire", UserInput);
+            }
+            if (UserChoiceNumber2 == 12)
+            {
+                do
+                {
+                    Reset = false;
+                    Console.Write("Nombre hexadecimal : ");
+                    UserInput = Console.ReadLine();
+                    for (int i = 0; i <= UserInput.Length - 1; i++)
+                    {
+                        if (hexa.TryGetValue(UserInput[i], out valueint))
+                        {
+                            Reset = false;
+                        }
+                        else
+                        {
+                            Console.WriteLine("Seul les chiffres entre 0 et 9 et les lettres entre a et f sont autorisé.");
+                            Reset = true;
+                        }
+                    }
+                } while (Reset);
+                Console.Write("Résultat : ");
+                Convertiondebase("Hexadecimal", "Octal", UserInput);
+            }
             break;
 
         case 0:
@@ -618,7 +736,6 @@ void Convertiondebase(string initial, string finale, string codeInitial)
 
     if (initial == "Decimal")
     {
-        //
         if (finale == "Binaire")
         {
             do
@@ -629,7 +746,6 @@ void Convertiondebase(string initial, string finale, string codeInitial)
             Console.WriteLine(codetraduit);
         }
 
-        //
         if (finale == "Octal")
         {
             do
@@ -641,7 +757,6 @@ void Convertiondebase(string initial, string finale, string codeInitial)
             Console.WriteLine(codetraduit);
         }
 
-        //
         if (finale == "Hexadecimal")
         {
             do
@@ -668,7 +783,6 @@ void Convertiondebase(string initial, string finale, string codeInitial)
 
     if (initial == "Binaire")
     {
-        //
         if (finale == "Decimal")
         {
             for (int i = 0; i <= codeInitial.Length - 1; i++)
@@ -678,7 +792,6 @@ void Convertiondebase(string initial, string finale, string codeInitial)
             Console.WriteLine(codefinal);
         }
 
-        //
         if (finale == "Octal")
         {
             for (int i = 0; i <= codeInitial.Length - 1; i++)
@@ -694,13 +807,12 @@ void Convertiondebase(string initial, string finale, string codeInitial)
             {
                 codefinal = codefinal + (int.Parse(codeInitial[i].ToString()) * Math.Pow(2, codeInitial.Length - i - 1));
             }
-            Convertiondebase("Decimal", "Octal", codefinal.ToString());
+            Convertiondebase("Decimal", "Hexadecimal", codefinal.ToString());
         }
     }
 
     if (initial == "Octal")
     {
-        //
         if (finale == "Decimal")
         {
             for (int i = 0; i <= codeInitial.Length - 1; i++)
@@ -710,7 +822,6 @@ void Convertiondebase(string initial, string finale, string codeInitial)
             Console.WriteLine(codefinal);
         }
 
-        //
         if (finale == "Binaire")
         {
             for (int i = 0; i <= codeInitial.Length - 1; i++)
@@ -726,13 +837,12 @@ void Convertiondebase(string initial, string finale, string codeInitial)
             {
                 codefinal = codefinal + (int.Parse(codeInitial[i].ToString()) * Math.Pow(8, codeInitial.Length - i - 1));
             }
-            Convertiondebase("Decimal", "Binaire", codefinal.ToString());
+            Convertiondebase("Decimal", "Hexadecimal", codefinal.ToString());
         }
     }
 
     if (initial == "Hexadecimal")
     {
-        //
         if (finale == "Decimal")
         {
             for (int i = 0; i <= codeInitial.Length - 1; i++)
@@ -750,7 +860,6 @@ void Convertiondebase(string initial, string finale, string codeInitial)
                 if (hexa.TryGetValue(codeInitial[i], out valueint))
                     codefinal = codefinal + valueint * Math.Pow(16, codeInitial.Length - i - 1);
             }
-            Console.WriteLine(codefinal);
             Convertiondebase("Decimal", "Binaire", codefinal.ToString());
         }
 
@@ -761,7 +870,6 @@ void Convertiondebase(string initial, string finale, string codeInitial)
                 if (hexa.TryGetValue(codeInitial[i], out valueint))
                     codefinal = codefinal + valueint * Math.Pow(16, codeInitial.Length - i - 1);
             }
-            Console.WriteLine(codefinal);
             Convertiondebase("Decimal", "Octal", codefinal.ToString());
         }
     }
